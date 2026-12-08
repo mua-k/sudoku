@@ -286,12 +286,12 @@ button.hellbtn{background:#1d1a18;color:#ff5d5d;box-shadow:0 4px 0 #000,inset 0 
     <h4>Когда</h4>
     <label class="tg">После каждого верного хода<input type="checkbox" data-k="afterMove"></label>
     <label class="tg">За ошибку<input type="checkbox" data-k="punish"></label>
-    <h4>Само по таймеру</h4>
+    <h4>По таймеру</h4>
     <div class="chips" data-k="auto">
       <button data-v="0">Выкл</button><button data-v="6">6 с</button><button data-v="10">10 с</button><button data-v="15">15 с</button><button data-v="20">20 с</button>
     </div>
     <h4>Помехи</h4>
-    <label class="tg">Без анимации и табличек<input type="checkbox" data-k="quiet"></label>
+    <label class="tg">Без анимации и надписей<input type="checkbox" data-k="quiet"></label>
     <label class="tg">Не выделять мои цифры<input type="checkbox" data-k="hideMine"></label>
     <label class="tg">Заметки не переезжают за клетками<input type="checkbox" data-k="stuckNotes"></label>
     <label class="tg">Скрыть, сколько цифр осталось<input type="checkbox" data-k="hideCounts"></label>
@@ -331,16 +331,16 @@ button.hellbtn{background:#1d1a18;color:#ff5d5d;box-shadow:0 4px 0 #000,inset 0 
         </div></div>
         <div class="cd"><span class="t1">1:05</span><span class="t2">+15 с</span><span class="t3">1:20</span></div>
         <h4>Ошибка стоит 15 секунд</h4>
-        <p>Ошибаться можно сколько угодно, но время растёт. Подсказка открывает клетку за 60 секунд.</p>
+        <p>Ошибаться можно сколько угодно, но время растёт. Подсказка открывает клетку, но стоит 60 секунд.</p>
       </div>
       <div class="slide">
         <div class="modes">
           <div><div class="mm calm"><i class="c0"></i><i class="c1 b"></i><i></i><i class="c0 g"></i><i class="c1"></i><i class="b"></i><i class="c0"></i><i class="c1"></i><i></i></div><b>Спокойный</b><small>Меняются строки и столбцы</small></div>
           <div><div class="mm mad"><i class="g"></i><i></i><i class="b"></i><i></i><i class="b"></i><i></i><i></i><i></i><i class="g"></i></div><b>Бешеный</b><small>Поле крутится и отражается</small></div>
-          <div><div class="mm night"><i class="g"></i><i class="b"></i><i></i><i></i><i></i><i class="b"></i><i class="g"></i><i></i><i></i></div><b>Кошмар</b><small>Поле меняется само</small></div>
+          <div><div class="mm night"><i class="g"></i><i class="b"></i><i></i><i></i><i></i><i class="b"></i><i class="g"></i><i></i><i></i></div><b>Кошмар</b><small>Поле меняется по таймеру</small></div>
         </div>
-        <h4>Три уровня сложности</h4>
-        <p>В «Кошмаре» поле меняется каждые 6 секунд без предупреждения. Есть ещё «Ад», а в режиме «Свой» правила можно собрать самой.</p>
+        <h4>Режимы игры</h4>
+        <p>В «Кошмаре» поле меняется каждые 6 секунд без предупреждения. Есть ещё «Ад», а в режиме «Свой» правила можно настроить вручную.</p>
       </div>
     </div>
     <div class="hownav">
@@ -907,8 +907,8 @@ function menu() {
     <div class="btns">
       <button data-m="calm">Спокойный<small>Строки и столбцы меняются местами</small></button>
       <button data-m="mad" class="alt">Бешеный<small>Поле крутится, отражается, цифры меняются</small></button>
-      <button data-m="nightmare" class="dark">Кошмар<small>Поле меняется само каждые 6 секунд</small></button>
-      <button data-m="hell" class="hellbtn">Ад<small>Поле меняется само каждые 4 секунды, ошибка стирает твою цифру</small></button>
+      <button data-m="nightmare" class="dark">Кошмар<small>Поле меняется каждые 6 секунд</small></button>
+      <button data-m="hell" class="hellbtn">Ад<small>Поле меняется каждые 4 секунды, ошибка стирает твою цифру</small></button>
       <button data-m="custom" class="alt">Свой<small>Правила из настроек на главном экране</small></button>
       ${wasLive || inGame ? '<button class="ghost" id="resumeBtn">Продолжить</button>' : ''}
     </div>`;
@@ -950,7 +950,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden && run
 addEventListener('pagehide', save);
 
 /* ---------- главный экран ---------- */
-const DESCS = { calm: 'Строки и столбцы меняются местами', mad: 'Поле крутится, отражается, цифры меняются', nightmare: 'Поле меняется само каждые 6 секунд', hell: 'Поле меняется само каждые 4 секунды, ошибка стирает твою цифру', custom: 'Собери правила сама' };
+const DESCS = { calm: 'Строки и столбцы меняются местами', mad: 'Поле крутится, отражается, цифры меняются', nightmare: 'Поле меняется каждые 6 секунд', hell: 'Поле меняется каждые 4 секунды, ошибка стирает твою цифру', custom: 'Правила настраиваешь вручную' };
 const MONTHS = ['ЯНВ','ФЕВ','МАР','АПР','МАЙ','ИЮН','ИЮЛ','АВГ','СЕН','ОКТ','НОЯ','ДЕК'];
 let pick = store.get('pick', 'calm');
 if (!DESCS[pick]) pick = 'calm';
